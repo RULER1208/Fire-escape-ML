@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smoke-aware evacuation replays</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./replay.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smoke-aware evacuation</h1>
+    <p>Compare four agents on recorded V12 evacuation scenarios.</p>
+    <a href="https://github.com/RULER1208/Fire-escape-ML">Project source</a>
+  </header>
+  <main>
+    <p id="status" role="status">Loading replay data…</p>
+    <section id="viewer" aria-label="Replay viewer" hidden>
+      <div class="filters">
+        <label>Collection<select id="collection"></select></label>
+        <label>Scenario<select id="scenario"></select></label>
+        <label>Agents<select id="method"></select></label>
+      </div>
+      <div class="layout">
+        <div class="map panel">
+          <h2 id="map-name"></h2>
+          <p id="scenario-info"></p>
+          <canvas id="map" width="640" height="640" role="img" aria-label="Evacuation map with hazards and agent positions"></canvas>
+          <ul class="legend" aria-label="Map legend">
+            <li style="--color:#304357">Wall</li><li style="--color:#a8dfbb">Exit</li>
+            <li style="--color:#d6c5a9">Light smoke</li><li style="--color:#ae927c">Heavy smoke</li>
+            <li style="--color:#ca695a">Fire</li><li style="--color:#b799e0">Closure</li>
+          </ul>
+        </div>
+        <div class="side">
+          <section class="panel timeline" aria-labelledby="playback">
+            <h2 id="playback">Playback</h2>
+            <label for="tick" id="tick-label">Tick</label>
+            <input id="tick" type="range" min="0" max="0" value="0">
+            <div class="controls">
+              <button id="play" type="button">Play</button>
+              <button id="restart" type="button">Restart</button>
+              <button id="previous" type="button" aria-label="Previous tick">−1</button>
+              <button id="next" type="button" aria-label="Next tick">+1</button>
+              <label>Speed <select id="speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+            </div>
+            <p id="closure"></p>
+          </section>
+          <section aria-labelledby="agent-heading">
+            <h2 id="agent-heading">Agent status</h2>
+            <label class="check"><input id="metrics" type="checkbox"> Show running metrics</label>
+            <div id="cards"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="panel evidence" id="evidence" hidden>
+      <h2>Held-out evaluation</h2>
+      <p id="denominator"></p>
+      <div class="table-wrap"><table id="results"></table></div>
+      <p id="source"></p>
+      <p>The replay collection shows selected recorded episodes. The evaluation table summarizes the full held-out results.</p>
+    </section>
+  </main>
+</body>
+</html>

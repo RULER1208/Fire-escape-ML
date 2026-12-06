@@ -1,0 +1,82 @@
+Narrator sheet - read each line word for word; save as <id>.wav in narration/  (DRAFT - not yet approved by the team)
+
+L01.wav   [exterior]
+    Evening. Air-raid sirens sound across the town.
+
+L02.wav   [exterior]
+    Japanese aircraft are reported overhead. Somewhere close, a bomb falls.
+
+L03.wav   [fire]
+    Inside a residential block, a fire breaks out.
+
+L04.wav   [question]
+    Our project question: how reliably can four reinforcement-learning agents reach an exit as fire, smoke and a corridor closure change the available routes?
+
+L05.wav   [setup]
+    All four agents start from the same cell, row 10, column 18. The building has three exits.
+
+L06.wav   [setup]
+    Fire spreads and smoke thickens over time. At tick 4, the corridor at row 9, column 14 closes.
+
+L07.wav   [agents]
+    The agents are SARSA, RSARSA-inspired, DDQN and PPO, evaluated with its deterministic policy.
+
+L08.wav   [agents]
+    RSARSA-inspired also receives radar guidance computed from the full map.
+
+L09.wav   [label]
+    A selected held-out test from Part B, after tuning: Map 1, Combined, test scenario 103, training seed 11.
+
+L10.wav   [label]
+    It was selected because every method escapes, so it illustrates behaviour rather than a success rate.
+
+L11.wav   [replay_a]
+    The four agents move on one shared clock.
+
+L12.wav   [closure]
+    Tick 4: the corridor closes. All four agents are at row 10, column 14, next to the closed cell.
+
+L13.wav   [closure]
+    None of the four had passed through that cell before it closed.
+
+L14.wav   [replay_b]
+    Follow the trails as each agent reaches an exit.
+
+L15.wav   [scene_a]
+    How did they escape this episode? These are the recorded outcomes.
+
+L16.wav   [scene_a]
+    They reached different exits: SARSA, RSARSA-inspired and DDQN used the north-east exit; PPO used the north-west exit.
+
+L17.wav   [scene_b]
+    What changed after tuning? This is the overall held-out escape rate over 250 fixed held-out scenarios times 3 training seeds, 750 evaluations per method per phase.
+
+L18.wav   [scene_b]
+    SARSA and DDQN are unchanged. RSARSA-inspired rises by 0.13 percentage points.
+
+L19.wav   [scene_b]
+    Deterministic PPO rises from 24.27 to 49.47 percent, a gain of 25.20 percentage points.
+
+L20.wav   [team]
+    Tuning used validation scenarios only: reward shaping and curriculum, PPO's training length, and a staged random search. SARSA and DDQN kept their baseline settings.
+
+L21.wav   [team]
+    Averaging the three PPO seeds gave 76.4 percent deterministic escape, above its best single seed at 59.2 percent.
+
+L22.wav   [team]
+    RSARSA-inspired receives full-map radar guidance, so its high success rate is not a like-for-like comparison with the other agents.
+
+L23.wav   [marker]
+    Fictional epilogue. The simulation ends at the exit.
+
+L24.wav   [epilogue]
+    Outside, the smoke reached them.
+
+L25.wav   [after]
+    They had escaped the fire.
+
+L26.wav   [after]
+    Later that night, the smoke they had breathed took all four.
+
+L27.wav   [end]
+    In the recorded episode, all four agents escaped. The notebook has no medical model; these deaths are fiction.

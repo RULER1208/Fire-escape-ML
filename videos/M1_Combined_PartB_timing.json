@@ -1,0 +1,452 @@
+{
+ "script": "/home/claude/evac_v12/story/script_v12.json",
+ "status": "DRAFT - not yet approved by the team",
+ "facts": {
+  "start_r": 10,
+  "start_c": 18,
+  "n_exits": "three",
+  "scenario_index": 103,
+  "training_seed": 11,
+  "n_escaped": "four",
+  "everyone": "all four",
+  "closure_tick": 4,
+  "closure_r": 9,
+  "closure_c": 14,
+  "closure_positions": "All four agents are at row 10, column 14, next to the closed cell.",
+  "closure_entry": "None of the four had passed through that cell before it closed.",
+  "map_label": "Map 1",
+  "issue_text": "Combined",
+  "short_label": "M1 Combined",
+  "denominator": "250 fixed held-out scenarios × 3 training seeds = 750 evaluations per method per phase",
+  "denominator_spoken": "250 fixed held-out scenarios times 3 training seeds, 750 evaluations per method per phase",
+  "rs_delta": "+0.13",
+  "rs_change": "rises by 0.13",
+  "ppo_a": "24.27",
+  "ppo_b": "49.47",
+  "ppo_gain": "25.20",
+  "ppo_ens": "76.4",
+  "ppo_best": "59.2",
+  "observation": "They reached different exits: SARSA, RSARSA-inspired and DDQN used the north-east exit; PPO used the north-west exit.",
+  "observation_id": "different_exits"
+ },
+ "beats": [
+  {
+   "id": "black",
+   "start": 0.0,
+   "end": 1.0
+  },
+  {
+   "id": "title",
+   "start": 1.0,
+   "end": 6.0
+  },
+  {
+   "id": "exterior",
+   "start": 6.0,
+   "end": 15.4
+  },
+  {
+   "id": "fire",
+   "start": 15.4,
+   "end": 21.4
+  },
+  {
+   "id": "question",
+   "start": 21.4,
+   "end": 33.65
+  },
+  {
+   "id": "setup",
+   "start": 33.65,
+   "end": 51.25
+  },
+  {
+   "id": "agents",
+   "start": 51.25,
+   "end": 63.05
+  },
+  {
+   "id": "label",
+   "start": 63.05,
+   "end": 79.25
+  },
+  {
+   "id": "replay_a",
+   "start": 79.25,
+   "end": 84.0
+  },
+  {
+   "id": "closure",
+   "start": 84.0,
+   "end": 101.5
+  },
+  {
+   "id": "replay_b",
+   "start": 101.5,
+   "end": 109.15
+  },
+  {
+   "id": "scene_a",
+   "start": 109.15,
+   "end": 126.95
+  },
+  {
+   "id": "scene_b",
+   "start": 126.95,
+   "end": 156.0
+  },
+  {
+   "id": "team",
+   "start": 156.0,
+   "end": 187.05
+  },
+  {
+   "id": "marker",
+   "start": 187.05,
+   "end": 192.05
+  },
+  {
+   "id": "epilogue",
+   "start": 192.05,
+   "end": 208.05
+  },
+  {
+   "id": "after",
+   "start": 208.05,
+   "end": 218.05
+  },
+  {
+   "id": "end",
+   "start": 218.05,
+   "end": 228.8
+  }
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "beat": "exterior",
+   "text": "Evening. Air-raid sirens sound across the town.",
+   "start": 6.5,
+   "end": 9.9,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L02",
+   "beat": "exterior",
+   "text": "Japanese aircraft are reported overhead. Somewhere close, a bomb falls.",
+   "start": 10.35,
+   "end": 14.95,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L03",
+   "beat": "fire",
+   "text": "Inside a residential block, a fire breaks out.",
+   "start": 15.9,
+   "end": 19.7,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L04",
+   "beat": "question",
+   "text": "Our project question: how reliably can four reinforcement-learning agents reach an exit as fire, smoke and a corridor closure change the available routes?",
+   "start": 21.9,
+   "end": 31.7,
+   "hold": 1.5,
+   "card": true,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L05",
+   "beat": "setup",
+   "text": "All four agents start from the same cell, row 10, column 18. The building has three exits.",
+   "start": 34.15,
+   "end": 41.55,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L06",
+   "beat": "setup",
+   "text": "Fire spreads and smoke thickens over time. At tick 4, the corridor at row 9, column 14 closes.",
+   "start": 42.0,
+   "end": 49.8,
+   "hold": 1.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L07",
+   "beat": "agents",
+   "text": "The agents are SARSA, RSARSA-inspired, DDQN and PPO, evaluated with its deterministic policy.",
+   "start": 51.75,
+   "end": 57.55,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L08",
+   "beat": "agents",
+   "text": "RSARSA-inspired also receives radar guidance computed from the full map.",
+   "start": 58.0,
+   "end": 62.6,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L09",
+   "beat": "label",
+   "text": "A selected held-out test from Part B, after tuning: Map 1, Combined, test scenario 103, training seed 11.",
+   "start": 63.55,
+   "end": 71.35,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L10",
+   "beat": "label",
+   "text": "It was selected because every method escapes, so it illustrates behaviour rather than a success rate.",
+   "start": 71.8,
+   "end": 78.8,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L11",
+   "beat": "replay_a",
+   "text": "The four agents move on one shared clock.",
+   "start": 79.75,
+   "end": 83.55,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L12",
+   "beat": "closure",
+   "text": "Tick 4: the corridor closes. All four agents are at row 10, column 14, next to the closed cell.",
+   "start": 84.5,
+   "end": 92.7,
+   "hold": 1.5,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L13",
+   "beat": "closure",
+   "text": "None of the four had passed through that cell before it closed.",
+   "start": 94.65,
+   "end": 100.05,
+   "hold": 1.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L14",
+   "beat": "replay_b",
+   "text": "Follow the trails as each agent reaches an exit.",
+   "start": 102.0,
+   "end": 106.2,
+   "hold": 2.5,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L15",
+   "beat": "scene_a",
+   "text": "How did they escape this episode? These are the recorded outcomes.",
+   "start": 109.65,
+   "end": 114.65,
+   "hold": 1.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L16",
+   "beat": "scene_a",
+   "text": "They reached different exits: SARSA, RSARSA-inspired and DDQN used the north-east exit; PPO used the north-west exit.",
+   "start": 116.1,
+   "end": 123.5,
+   "hold": 3.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L17",
+   "beat": "scene_b",
+   "text": "What changed after tuning? This is the overall held-out escape rate over 250 fixed held-out scenarios times 3 training seeds, 750 evaluations per method per phase.",
+   "start": 127.45,
+   "end": 138.45,
+   "hold": 0.5,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L18",
+   "beat": "scene_b",
+   "text": "SARSA and DDQN are unchanged. RSARSA-inspired rises by 0.13 percentage points.",
+   "start": 139.4,
+   "end": 144.4,
+   "hold": 1.5,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L19",
+   "beat": "scene_b",
+   "text": "Deterministic PPO rises from 24.27 to 49.47 percent, a gain of 25.20 percentage points.",
+   "start": 146.35,
+   "end": 152.55,
+   "hold": 3.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L20",
+   "beat": "team",
+   "text": "Tuning used validation scenarios only: reward shaping and curriculum, PPO's training length, and a staged random search. SARSA and DDQN kept their baseline settings.",
+   "start": 156.5,
+   "end": 166.7,
+   "hold": 1.0,
+   "card": true,
+   "heading": "How we tuned (section 7)",
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L21",
+   "beat": "team",
+   "text": "Averaging the three PPO seeds gave 76.4 percent deterministic escape, above its best single seed at 59.2 percent.",
+   "start": 168.15,
+   "end": 175.95,
+   "hold": 1.0,
+   "card": true,
+   "heading": "Ensemble finding (section 8.2)",
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L22",
+   "beat": "team",
+   "text": "RSARSA-inspired receives full-map radar guidance, so its high success rate is not a like-for-like comparison with the other agents.",
+   "start": 177.4,
+   "end": 185.6,
+   "hold": 1.0,
+   "card": true,
+   "heading": "Limitation",
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L23",
+   "beat": "marker",
+   "text": "Fictional epilogue. The simulation ends at the exit.",
+   "start": 187.55,
+   "end": 191.35,
+   "hold": 0.0,
+   "card": true,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L24",
+   "beat": "epilogue",
+   "text": "Outside, the smoke reached them.",
+   "start": 192.55,
+   "end": 195.15,
+   "hold": 0.0,
+   "card": false,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L25",
+   "beat": "after",
+   "text": "They had escaped the fire.",
+   "start": 208.55,
+   "end": 211.15,
+   "hold": 0.0,
+   "card": true,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L26",
+   "beat": "after",
+   "text": "Later that night, the smoke they had breathed took all four.",
+   "start": 211.6,
+   "end": 216.6,
+   "hold": 1.0,
+   "card": true,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  },
+  {
+   "id": "L27",
+   "beat": "end",
+   "text": "In the recorded episode, all four agents escaped. The notebook has no medical model; these deaths are fiction.",
+   "start": 218.55,
+   "end": 226.35,
+   "hold": 2.0,
+   "card": true,
+   "heading": null,
+   "timing": "estimate",
+   "voice": null
+  }
+ ],
+ "duration": 228.8,
+ "timing_source": "reading-speed estimate (no narration yet)"
+}

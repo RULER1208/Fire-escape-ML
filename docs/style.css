@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172d3a;
+  background: #edf1f2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  background: #162c39;
+  color: #fff;
+  padding: 1.6rem max(1rem, calc((100% - 1160px) / 2));
+}
+h1, h2, h3, p { margin: 0 0 .65rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; }
+h2 { font-size: 1.18rem; }
+h3 { font-size: 1rem; }
+a { color: #b7e4eb; }
+main { max-width: 1192px; margin: auto; padding: 1.2rem 1rem 2rem; }
+.filters, .layout { display: grid; gap: 1rem; }
+.filters { grid-template-columns: 1fr 1.25fr 1fr; margin-bottom: 1rem; }
+.layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+label { font-weight: 600; }
+select, button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #9daeb4;
+  border-radius: .45rem;
+  padding: .4rem .55rem;
+  background: #fff;
+}
+.filters select { display: block; width: 100%; margin-top: .25rem; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#play { background: #18566a; border-color: #18566a; color: white; min-width: 4.75rem; }
+:focus-visible { outline: 3px solid #166983; outline-offset: 2px; }
+.panel { border: 1px solid #cbd6d9; background: #fff; border-radius: .8rem; padding: 1rem; }
+canvas { width: 100%; display: block; background: #e9eef0; border-radius: .35rem; }
+.legend, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; }
+.legend { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; }
+.legend li::before {
+  content: '';
+  display: inline-block;
+  width: .8rem;
+  height: .8rem;
+  margin-right: .3rem;
+  background: var(--color);
+  border: 1px solid #54636b;
+  border-radius: .15rem;
+}
+#tick { width: 100%; accent-color: #18566a; margin: .5rem 0 .8rem; }
+.timeline, .evidence { margin-bottom: 1rem; }
+#closure { margin: .7rem 0 0; }
+.check { display: inline-flex; gap: .3rem; margin-bottom: .65rem; }
+#cards { display: grid; gap: .5rem; }
+.agent { border-left: .3rem solid var(--agent); padding: .55rem .7rem; }
+.agent p, .agent h3 { margin: 0; }
+.agent p, #scenario-info, #closure, #source { font-size: .9rem; color: #415965; }
+.evidence { margin-top: 1rem; }
+.table-wrap { overflow-x: auto; margin-bottom: .7rem; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: .45rem .55rem; border-bottom: 1px solid #dce4e6; }
+th { background: #edf4f5; }
+@media (max-width: 740px) {
+  .filters, .layout { grid-template-columns: 1fr; gap: .7rem; }
+}

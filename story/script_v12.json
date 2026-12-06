@@ -1,0 +1,53 @@
+{
+ "about": "Caption/narration script for M1_Combined_PartB videos. Every line here is a DRAFT for the team to edit and approve. The narrator reads the approved text word for word. {placeholders} are filled from data/story_record.json and data/results_v12.json, so the numbers cannot drift from the verified data. 'card': true means the text is shown as an on-screen card instead of in the caption band. 'hold' adds seconds after the line so viewers can inspect the picture.",
+ "status": "DRAFT - not yet approved by the team",
+ "words_per_second": 2.5,
+ "observation": "auto",
+ "beats": [
+  {"id": "black", "min": 1.0, "lines": []},
+  {"id": "title", "min": 5.0, "lines": []},
+  {"id": "exterior", "min": 9.0, "lines": [
+    {"id": "L01", "text": "Evening. Air-raid sirens sound across the town."},
+    {"id": "L02", "text": "Japanese aircraft are reported overhead. Somewhere close, a bomb falls."}]},
+  {"id": "fire", "min": 6.0, "lines": [
+    {"id": "L03", "text": "Inside a residential block, a fire breaks out."}]},
+  {"id": "question", "min": 7.0, "lines": [
+    {"id": "L04", "card": true, "hold": 1.5, "text": "Our project question: how reliably can four reinforcement-learning agents reach an exit as fire, smoke and a corridor closure change the available routes?"}]},
+  {"id": "setup", "min": 9.0, "lines": [
+    {"id": "L05", "text": "All four agents start from the same cell, row {start_r}, column {start_c}. The building has {n_exits} exits."},
+    {"id": "L06", "hold": 1.0, "text": "Fire spreads and smoke thickens over time. At tick {closure_tick}, the corridor at row {closure_r}, column {closure_c} closes."}]},
+  {"id": "agents", "min": 9.0, "lines": [
+    {"id": "L07", "text": "The agents are SARSA, RSARSA-inspired, DDQN and PPO, evaluated with its deterministic policy."},
+    {"id": "L08", "text": "RSARSA-inspired also receives radar guidance computed from the full map."}]},
+  {"id": "label", "min": 6.0, "lines": [
+    {"id": "L09", "text": "A selected held-out test from Part B, after tuning: {map_label}, {issue_text}, test scenario {scenario_index}, training seed {training_seed}."},
+    {"id": "L10", "text": "It was selected because every method escapes, so it illustrates behaviour rather than a success rate."}]},
+  {"id": "replay_a", "min": 4.0, "lines": [
+    {"id": "L11", "text": "The four agents move on one shared clock."}]},
+  {"id": "closure", "min": 7.0, "lines": [
+    {"id": "L12", "hold": 1.5, "text": "Tick {closure_tick}: the corridor closes. {closure_positions}"},
+    {"id": "L13", "hold": 1.0, "text": "{closure_entry}"}]},
+  {"id": "replay_b", "min": 6.0, "lines": [
+    {"id": "L14", "hold": 2.5, "text": "Follow the trails as each agent reaches an exit."}]},
+  {"id": "scene_a", "min": 12.0, "lines": [
+    {"id": "L15", "hold": 1.0, "text": "How did they escape this episode? These are the recorded outcomes."},
+    {"id": "L16", "hold": 3.0, "text": "{observation}"}]},
+  {"id": "scene_b", "min": 14.0, "lines": [
+    {"id": "L17", "hold": 0.5, "text": "What changed after tuning? This is the overall held-out escape rate over {denominator_spoken}."},
+    {"id": "L18", "hold": 1.5, "text": "SARSA and DDQN are unchanged. RSARSA-inspired {rs_change} percentage points."},
+    {"id": "L19", "hold": 3.0, "text": "Deterministic PPO rises from {ppo_a} to {ppo_b} percent, a gain of {ppo_gain} percentage points."}]},
+  {"id": "team", "min": 6.0, "lines": [
+    {"id": "L20", "card": true, "heading": "How we tuned (section 7)", "hold": 1.0, "text": "Tuning used validation scenarios only: reward shaping and curriculum, PPO's training length, and a staged random search. SARSA and DDQN kept their baseline settings."},
+    {"id": "L21", "card": true, "heading": "Ensemble finding (section 8.2)", "hold": 1.0, "text": "Averaging the three PPO seeds gave {ppo_ens} percent deterministic escape, above its best single seed at {ppo_best} percent."},
+    {"id": "L22", "card": true, "heading": "Limitation", "hold": 1.0, "text": "RSARSA-inspired receives full-map radar guidance, so its high success rate is not a like-for-like comparison with the other agents."}]},
+  {"id": "marker", "min": 5.0, "lines": [
+    {"id": "L23", "card": true, "text": "Fictional epilogue. The simulation ends at the exit."}]},
+  {"id": "epilogue", "min": 16.0, "lines": [
+    {"id": "L24", "text": "Outside, the smoke reached them."}]},
+  {"id": "after", "min": 7.0, "lines": [
+    {"id": "L25", "card": true, "text": "They had escaped the fire."},
+    {"id": "L26", "card": true, "hold": 1.0, "text": "Later that night, the smoke they had breathed took {everyone}."}]},
+  {"id": "end", "min": 7.0, "lines": [
+    {"id": "L27", "card": true, "hold": 2.0, "text": "In the recorded episode, all {n_escaped} agents escaped. The notebook has no medical model; these deaths are fiction."}]}
+ ]
+}

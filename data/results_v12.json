@@ -1,0 +1,457 @@
+{
+ "source_notebook": "Smoke_Aware_Evacuation_Master V12.ipynb",
+ "items": {
+  "escape_rate": {
+   "section": "8.1 · Refit the selected configurations and compare before vs after",
+   "cell": 78,
+   "table": "summary by phase and agent (success_pct = overall held-out escape rate)",
+   "denominator": {
+    "test_scenarios": 250,
+    "training_seeds": 3,
+    "evaluations": 750,
+    "text": "250 fixed held-out scenarios × 3 training seeds = 750 evaluations per method per phase"
+   },
+   "by_agent": {
+    "SARSA": {
+     "Part A": {
+      "n": 750.0,
+      "success_pct": 59.2,
+      "fire_pct": 19.73,
+      "timeout_pct": 21.07,
+      "mean_reward": -1.76,
+      "mean_exposure": 25.26,
+      "escape_ticks": 31.72,
+      "invalid_moves": 6.99,
+      "revisits": 15.86,
+      "reroute_success_pct": 37.37
+     },
+     "Part B": {
+      "n": 750.0,
+      "success_pct": 59.2,
+      "fire_pct": 19.73,
+      "timeout_pct": 21.07,
+      "mean_reward": -1.76,
+      "mean_exposure": 25.26,
+      "escape_ticks": 31.72,
+      "invalid_moves": 6.99,
+      "revisits": 15.86,
+      "reroute_success_pct": 37.37
+     }
+    },
+    "RSARSA-inspired": {
+     "Part A": {
+      "n": 750.0,
+      "success_pct": 96.93,
+      "fire_pct": 1.2,
+      "timeout_pct": 1.87,
+      "mean_reward": 4.18,
+      "mean_exposure": 3.04,
+      "escape_ticks": 20.66,
+      "invalid_moves": 0.32,
+      "revisits": 1.48,
+      "reroute_success_pct": 94.0
+     },
+     "Part B": {
+      "n": 750.0,
+      "success_pct": 97.07,
+      "fire_pct": 0.93,
+      "timeout_pct": 2.0,
+      "mean_reward": 4.15,
+      "mean_exposure": 3.42,
+      "escape_ticks": 21.13,
+      "invalid_moves": 0.29,
+      "revisits": 1.8,
+      "reroute_success_pct": 94.0
+     }
+    },
+    "DDQN": {
+     "Part A": {
+      "n": 750.0,
+      "success_pct": 78.27,
+      "fire_pct": 8.0,
+      "timeout_pct": 13.73,
+      "mean_reward": 1.25,
+      "mean_exposure": 13.54,
+      "escape_ticks": 24.38,
+      "invalid_moves": 5.99,
+      "revisits": 5.33,
+      "reroute_success_pct": 56.32
+     },
+     "Part B": {
+      "n": 750.0,
+      "success_pct": 78.27,
+      "fire_pct": 8.0,
+      "timeout_pct": 13.73,
+      "mean_reward": 1.25,
+      "mean_exposure": 13.54,
+      "escape_ticks": 24.38,
+      "invalid_moves": 5.99,
+      "revisits": 5.33,
+      "reroute_success_pct": 56.32
+     }
+    },
+    "PPO (deterministic)": {
+     "Part A": {
+      "n": 750.0,
+      "success_pct": 24.27,
+      "fire_pct": 14.53,
+      "timeout_pct": 61.2,
+      "mean_reward": -6.56,
+      "mean_exposure": 41.25,
+      "escape_ticks": 26.05,
+      "invalid_moves": 21.55,
+      "revisits": 15.17,
+      "reroute_success_pct": 31.75
+     },
+     "Part B": {
+      "n": 750.0,
+      "success_pct": 49.47,
+      "fire_pct": 17.47,
+      "timeout_pct": 33.07,
+      "mean_reward": -3.0,
+      "mean_exposure": 28.71,
+      "escape_ticks": 22.53,
+      "invalid_moves": 16.49,
+      "revisits": 7.47,
+      "reroute_success_pct": 25.34
+     }
+    },
+    "PPO (stochastic)": {
+     "Part A": {
+      "n": 750.0,
+      "success_pct": 23.87,
+      "fire_pct": 12.13,
+      "timeout_pct": 64.0,
+      "mean_reward": -5.86,
+      "mean_exposure": 44.43,
+      "escape_ticks": 28.32,
+      "invalid_moves": 13.17,
+      "revisits": 19.75,
+      "reroute_success_pct": 20.24
+     },
+     "Part B": {
+      "n": 750.0,
+      "success_pct": 54.8,
+      "fire_pct": 15.33,
+      "timeout_pct": 29.87,
+      "mean_reward": -2.36,
+      "mean_exposure": 28.97,
+      "escape_ticks": 27.61,
+      "invalid_moves": 12.69,
+      "revisits": 10.06,
+      "reroute_success_pct": 38.71
+     }
+    }
+   }
+  },
+  "paired_delta": {
+   "section": "8.1 (per-seed success change, paired by training seed)",
+   "cell": 78,
+   "mean_pp": {
+    "DDQN": 0.0,
+    "PPO (deterministic)": 25.2,
+    "PPO (stochastic)": 30.93,
+    "RSARSA-inspired": 0.13,
+    "SARSA": 0.0
+   },
+   "per_seed": [
+    {
+     "agent": "DDQN",
+     "seed": 11,
+     "part_a": 86.4,
+     "part_b": 86.4,
+     "delta_pp": 0.0
+    },
+    {
+     "agent": "DDQN",
+     "seed": 22,
+     "part_a": 72.0,
+     "part_b": 72.0,
+     "delta_pp": 0.0
+    },
+    {
+     "agent": "DDQN",
+     "seed": 33,
+     "part_a": 76.4,
+     "part_b": 76.4,
+     "delta_pp": 0.0
+    },
+    {
+     "agent": "PPO (deterministic)",
+     "seed": 11,
+     "part_a": 20.4,
+     "part_b": 30.4,
+     "delta_pp": 10.0
+    },
+    {
+     "agent": "PPO (deterministic)",
+     "seed": 22,
+     "part_a": 32.4,
+     "part_b": 59.2,
+     "delta_pp": 26.8
+    },
+    {
+     "agent": "PPO (deterministic)",
+     "seed": 33,
+     "part_a": 20.0,
+     "part_b": 58.8,
+     "delta_pp": 38.8
+    },
+    {
+     "agent": "PPO (stochastic)",
+     "seed": 11,
+     "part_a": 27.2,
+     "part_b": 34.4,
+     "delta_pp": 7.2
+    },
+    {
+     "agent": "PPO (stochastic)",
+     "seed": 22,
+     "part_a": 25.2,
+     "part_b": 67.6,
+     "delta_pp": 42.4
+    },
+    {
+     "agent": "PPO (stochastic)",
+     "seed": 33,
+     "part_a": 19.2,
+     "part_b": 62.4,
+     "delta_pp": 43.2
+    },
+    {
+     "agent": "RSARSA-inspired",
+     "seed": 11,
+     "part_a": 97.2,
+     "part_b": 97.2,
+     "delta_pp": 0.0
+    },
+    {
+     "agent": "RSARSA-inspired",
+     "seed": 22,
+     "part_a": 97.2,
+     "part_b": 96.8,
+     "delta_pp": -0.4
+    },
+    {
+     "agent": "RSARSA-inspired",
+     "seed": 33,
+     "part_a": 96.4,
+     "part_b": 97.2,
+     "delta_pp": 0.8
+    },
+    {
+     "agent": "SARSA",
+     "seed": 11,
+     "part_a": 58.0,
+     "part_b": 58.0,
+     "delta_pp": 0.0
+    },
+    {
+     "agent": "SARSA",
+     "seed": 22,
+     "part_a": 58.4,
+     "part_b": 58.4,
+     "delta_pp": 0.0
+    },
+    {
+     "agent": "SARSA",
+     "seed": 33,
+     "part_a": 61.2,
+     "part_b": 61.2,
+     "delta_pp": 0.0
+    }
+   ]
+  },
+  "ensembles": {
+   "section": "8.2 · Ensembles",
+   "cell": 80,
+   "method": "Q-value averaging (SARSA, RSARSA-inspired, DDQN); probability averaging (PPO); same test IDs as members",
+   "rows": [
+    {
+     "agent": "SARSA",
+     "ensemble_success_pct": 62.4,
+     "member_mean_pct": 59.2,
+     "member_best_pct": 61.2,
+     "member_worst_pct": 58.0,
+     "ensemble_exposure": 24.06,
+     "verdict": "better than best member"
+    },
+    {
+     "agent": "RSARSA-inspired",
+     "ensemble_success_pct": 97.2,
+     "member_mean_pct": 97.07,
+     "member_best_pct": 97.2,
+     "member_worst_pct": 96.8,
+     "ensemble_exposure": 3.87,
+     "verdict": "above member mean, not above best"
+    },
+    {
+     "agent": "DDQN",
+     "ensemble_success_pct": 86.0,
+     "member_mean_pct": 78.27,
+     "member_best_pct": 86.4,
+     "member_worst_pct": 72.0,
+     "ensemble_exposure": 9.79,
+     "verdict": "above member mean, not above best"
+    },
+    {
+     "agent": "PPO (deterministic)",
+     "ensemble_success_pct": 76.4,
+     "member_mean_pct": 49.47,
+     "member_best_pct": 59.2,
+     "member_worst_pct": 30.4,
+     "ensemble_exposure": 22.07,
+     "verdict": "better than best member"
+    },
+    {
+     "agent": "PPO (stochastic)",
+     "ensemble_success_pct": 51.2,
+     "member_mean_pct": 54.8,
+     "member_best_pct": 67.6,
+     "member_worst_pct": 34.4,
+     "ensemble_exposure": 43.58,
+     "verdict": "below member mean"
+    }
+   ]
+  },
+  "tuning": {
+   "section": "7 · Part B tuning (7.2 reward/curriculum, 7.3 PPO duration, 7.4 staged random search) - validation data only",
+   "cells": [
+    72,
+    74,
+    76
+   ],
+   "reward_curriculum": {
+    "SARSA": "PBRS · mixed",
+    "RSARSA-inspired": "PBRS · curriculum",
+    "DDQN": "PBRS · mixed",
+    "PPO": "PBRS · curriculum"
+   },
+   "ppo_training_episodes": 2000,
+   "search_selection": {
+    "SARSA": {
+     "selected": "baseline",
+     "validation_success_pct": 61.3
+    },
+    "RSARSA-inspired": {
+     "selected": "baseline",
+     "validation_success_pct": 90.8
+    },
+    "DDQN": {
+     "selected": "baseline",
+     "validation_success_pct": 78.3
+    },
+    "PPO": {
+     "selected": "random_02",
+     "validation_success_pct": 45.0
+    }
+   },
+   "final_configs": {
+    "SARSA": "baseline kept (no candidate beat it on validation)",
+    "RSARSA-inspired": "{\"curriculum\": true}",
+    "DDQN": "baseline kept (no candidate beat it on validation)",
+    "PPO": "{\"clip\": 0.1, \"curriculum\": true, \"entropy_coef\": 0.005, \"episodes\": 2000, \"lr\": 0.002, \"minibatch_size\": 128, \"optim_epochs\": 6, \"rollout_size\": 1024}"
+   },
+   "procedure": [
+    "7.2: 2x2 design {no shaping, PBRS} x {mixed, curriculum}, scored on validation scenarios",
+    "7.3: PPO training duration chosen on validation (multiples of the Part A budget)",
+    "7.4: stage-1 random configurations + baseline on a short budget; stage-2 shortlist + baseline on full budget, several seeds",
+    "selection: best mean validation success, then lowest exposure, then fastest escape; the test set is not used until section 8"
+   ]
+  },
+  "ppo_changes": {
+   "section": "8.3 · PPO: baseline vs tuned configuration",
+   "cell": 82,
+   "rows": [
+    {
+     "setting": "clip",
+     "baseline": "0.3",
+     "selected": "0.1",
+     "changed": "True"
+    },
+    {
+     "setting": "curriculum",
+     "baseline": "False",
+     "selected": "True",
+     "changed": "True"
+    },
+    {
+     "setting": "entropy_coef",
+     "baseline": "0.01",
+     "selected": "0.005",
+     "changed": "True"
+    },
+    {
+     "setting": "episodes",
+     "baseline": "1000",
+     "selected": "2000",
+     "changed": "True"
+    },
+    {
+     "setting": "lr",
+     "baseline": "0.001",
+     "selected": "0.002",
+     "changed": "True"
+    },
+    {
+     "setting": "minibatch_size",
+     "baseline": "64",
+     "selected": "128",
+     "changed": "True"
+    },
+    {
+     "setting": "optim_epochs",
+     "baseline": "10",
+     "selected": "6",
+     "changed": "True"
+    },
+    {
+     "setting": "reward",
+     "baseline": "pbrs",
+     "selected": "pbrs",
+     "changed": "False"
+    },
+    {
+     "setting": "rollout_size",
+     "baseline": "512",
+     "selected": "1024",
+     "changed": "True"
+    },
+    {
+     "setting": "shared_body",
+     "baseline": "True",
+     "selected": "True",
+     "changed": "False"
+    },
+    {
+     "setting": "visit_features",
+     "baseline": "True",
+     "selected": "True",
+     "changed": "False"
+    }
+   ]
+  }
+ },
+ "expected_check": {
+  "expected": {
+   "SARSA": [
+    59.2,
+    59.2
+   ],
+   "RSARSA-inspired": [
+    96.93,
+    97.07
+   ],
+   "DDQN": [
+    78.27,
+    78.27
+   ],
+   "PPO (deterministic)": [
+    24.27,
+    49.47
+   ]
+  },
+  "problems": [],
+  "passed": true
+ }
+}

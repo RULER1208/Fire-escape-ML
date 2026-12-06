@@ -1,0 +1,5 @@
+# Python 3.10+ (3.10-3.13 tested with Panda3D 1.10.16)
+panda3d>=1.10.14
+numpy>=1.24
+# only needed for --export-story if ffmpeg is not already on PATH
+imageio-ffmpeg>=0.4.9
